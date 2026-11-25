@@ -1,139 +1,125 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/mark-light.png" />
+  <img src="public/brand/mark.png" alt="Squash logo: an eye inside a network of nodes" width="120" />
+</picture>
+
 # Squash
 
-**`git squash`, but for money.**
+### `git squash`, but for money.
 
-A multilateral netting engine. Give it N obligations between N parties and it
-returns the settlement plan with the **provably minimum** number of transfers —
-then settles them atomically, so nobody pays until everybody has signed.
+A multilateral netting engine: give it N obligations between N parties and it returns the **provably minimum** set of transfers — then settles them atomically on Hedera, so nobody pays until everybody has signed.
 
-The expense-splitting app in this repo is the demo. The engine is the product,
-and it is metered: any app or agent can call it and **pay per obligation** over
-x402 on Hedera. No API key, no subscription, no seat.
+[![Live demo](https://img.shields.io/badge/Live_demo-squash--pay.vercel.app-167352?style=for-the-badge&logo=vercel&logoColor=white)](https://squash-pay.vercel.app)
+[![Sample trip](https://img.shields.io/badge/Try_the_sample_trip-%2Fjoin-1b2430?style=for-the-badge)](https://squash-pay.vercel.app/join)
+[![ETHOnline 2026](https://img.shields.io/badge/ETHOnline-2026-6d4bd1?style=for-the-badge)](#-hackathon)
+
+![Hedera](https://img.shields.io/badge/Hedera-testnet-222222?logo=hedera&logoColor=white)
+![x402](https://img.shields.io/badge/x402-Blocky402-e0a526)
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white)
+![Privy](https://img.shields.io/badge/Privy-embedded_wallets-111111)
+![World ID](https://img.shields.io/badge/World_ID-Selfie_Check-000000)
+![Vitest](https://img.shields.io/badge/tests-47-2ea44f?logo=vitest&logoColor=white)
+
+<br/>
+
+<img src="docs/img/hero.jpg" alt="Squash on a laptop (landing page with a 4-person dinner example) and on a phone (the settlement plan: 15 debts become 3 transfers)" width="100%" />
+
+**[▶ Open the app](https://squash-pay.vercel.app)** · **[Sample trip](https://squash-pay.vercel.app/join)** · **[How it works](#-how-it-works)** · **[Proof on HashScan](#-proof)** · **[Honest status](STATUS.md)**
+
+</div>
+
+> [!WARNING]
+> **Status, November 2026:** live bills (`/nuevo`, `/g/…`) are offline because the Supabase project behind them can't be reached — the site says so before anyone fills in a form. The **sample trip** (`/join`) still settles end to end on Hedera **testnet**, x402 payment for the plan included. Nothing runs on mainnet.
+
+---
+
+## 🎯 The problem
+
+Six friends on a trip pay for different things, and soon everyone owes everyone: **15 debts**. Settling them one by one means 15 payments, 15 fees, and somebody always pays before somebody else backs out.
+
+## 💡 The solution
+
+Squash nets the whole graph to the minimum number of transfers and settles them as **one all-or-nothing Hedera Scheduled Transaction** that executes on the last signature.
 
 ```
 15 obligations between 6 people  →  3 transfers  ·  80% fewer, 80% less in fees
+  You   → Rosa     $2,040.00 MXN
+  Diego → Mariana  $1,110.00 MXN
+  Luis  → Ana        $570.00 MXN
 ```
 
-**Live:** <https://squash-pay.vercel.app> — `/nuevo` splits a bill at a table, `/join` walks the sample trip.
+At a table it's three steps: whoever paid shows a **QR**, everyone scans in and sees their share live (equal parts, amounts set by the payer, or each enters their own), and **everyone taps yes**. Pesos are converted at today's rate and settle as **tUSD**, a Hedera testnet dollar token.
 
-> **Status, November 2026:** live bills (`/nuevo`, `/g/…`) are offline because the
-> Supabase project behind them cannot be reached; the site says so before anyone
-> fills in a form. The sample trip (`/join`) still settles end to end on Hedera
-> testnet, x402 payment for the plan included.
+The expense-splitting app is the demo; **the engine is the product**, and it's metered: any app or agent can call it and **pay per obligation over x402** — no API key, no subscription.
 
-**Try it in a minute:** open `/nuevo`, create a bill in pesos or dollars, open the QR on a second device (or a private window), and confirm from both. The pesos are converted at today's rate and settle as tUSD, a Hedera dollar token.
+<div align="center">
+<img src="docs/img/tres.jpg" alt="Three phones: the Valle de Bravo sample trip, the settlement plan graph, and the confirmation screen waiting for everyone" width="100%" />
+<br/><sub>Sample trip · the settlement plan (bought from the engine over x402) · waiting for every signature.</sub>
+</div>
 
-**Picking this up?** [CONTRIBUTING.md](CONTRIBUTING.md) gets you running in a
-minute with no credentials. [STATUS.md](STATUS.md) is the honest ledger of what
-works, what is written but never executed, and what has not been started.
+## ✨ Features
 
----
+<div align="center">
+<img src="docs/img/steps.jpg" alt="Three steps: scan the QR, pick the split, everyone says yes" width="100%" />
+</div>
 
-## Status
+<table>
+<tr>
+<td width="50%"><img src="docs/img/pieces.jpg" alt="Four pieces: Hedera scheduled transactions, x402 metering, Privy wallets and World ID" /><p align="center"><sub><b>Four pieces, one promise</b> — Scheduled Transactions, x402 metering, Privy payouts and World ID seats.</sub></p></td>
+<td width="50%"><img src="docs/img/home-dark.jpg" alt="Landing page in dark mode" /><p align="center"><sub>English / Spanish, light and dark.</sub></p></td>
+</tr>
+</table>
 
-| Piece | State |
-|---|---|
-| **Split a bill at the table** — real QR, live, three split modes, everyone confirms | **done**, 27/27 against production |
-| The bill buys its settlement plan from the engine over x402 before scheduling | **done — paid on testnet, receipt shown at the table** |
-| Pesos → dollars at today's rate, settled as tUSD (HTS, 1 unit = 1 cent) | **done** — [a $1,500 MXN split, US$88.40 moved](https://hashscan.io/testnet/transaction/0.0.10450391-1789253509-329841529) |
-| Netting engine + exact minimum solver | **done** |
-| `POST /api/v1/net`, priced per obligation | **done**, live |
-| x402 gate, Hedera `exact` scheme | **done** |
-| Agent completing a real paid request | **done — settled on testnet** |
-| HCS proof-of-run audit trail | **done — published on testnet** |
-| Scheduled Transaction atomic settlement | **done — executes on the last signature** |
-| Tests | **47** — solver, split rules, currency conversion, input validation |
-| Privy — the payer is paid into their own embedded wallet, and can send it on | **done** — chain side proven by `scripts/test-payout.mjs` |
-| World Selfie Check — one human per seat, seat recovery | **built**, turns on with World credentials ([feedback](docs/WORLD_FEEDBACK.md)) |
+<div align="center">
+<img src="docs/img/tres2.jpg" alt="Three phones: split a bill form, the group balance screen, and the landing page" width="100%" />
+<br/><sub>Split a bill (currently offline, and it says so) · the group balance · the landing on a phone.</sub>
+</div>
 
----
+| Feature | State |
+|:--|:--|
+| Netting engine with an **exact minimum** solver | done |
+| `POST /api/v1/net`, priced **per obligation**, gated by **x402** (Hedera `exact` scheme via Blocky402, fee sponsored) | done, live |
+| Each bill **buys its plan** from the engine over x402; receipt shown at the table | done, paid on testnet |
+| Pesos → dollars at today's rate, settled as **tUSD** (HTS, 1 unit = 1 cent) | done |
+| **HCS** proof-of-run audit trail for every netting run | done, published on testnet |
+| **Scheduled Transaction** atomic settlement — executes on the last signature | done |
+| **Privy** — the payer is paid into their own embedded wallet and can send it on | done (chain side proven by `scripts/test-payout.mjs`) |
+| **World Selfie Check** — one human per seat, seat recovery | built; the live demo runs a clearly-labelled simulation of the World App step |
+| Split a bill at a real table, live across phones | built; **offline** while the Supabase project is unreachable |
 
-## Sponsor tracks
+The full ledger of what works, what's written but never executed, and what hasn't started is in **[STATUS.md](STATUS.md)**.
 
-### Hedera — AI & Agentic Payments (x402)
-- **Live x402-gated service:** `POST /api/v1/net`, priced per obligation, settled through Blocky402 (fee sponsored).
-- **Platform that consumes it:** every bill buys its settlement plan from the engine before scheduling; the receipt is shown at the table.
-- Extra points covered: metering per obligation, **HTS token** (tUSD) in the settlement path, **HCS** audit trail of every run, **Scheduled Transactions** for atomic settlement.
-- Proof: `node scripts/test-dinner.mjs https://squash-pay.vercel.app` (27 checks), links in [SUBMISSION.md](SUBMISSION.md).
+## 🧠 How it works
 
-### Privy — Best financial flow
-- **The flow:** whoever paid the bill signs in with an email or Google; Privy creates an **embedded wallet** (a key the app never sees). The bill then **settles into that wallet** instead of a test account the app holds, and from the same card the money can be **sent on**, signed by the Privy wallet and submitted through Hedera's EVM relay as an ERC-20 transfer of tUSD.
-- **Why it matters:** the person who is owed money ends up holding it themselves, with no seed phrase, no chain, no gas in sight — just "Get paid in my wallet".
-- Code: `src/components/PayoutWallet.tsx` (PrivyProvider with Hedera testnet, `useWallets`, `useSendTransaction`), `src/lib/payout.ts` (wallet address → Hedera account, token association), `setPayoutWallet` in `src/lib/groups.ts`.
-- Proof: `node scripts/test-payout.mjs https://squash-pay.vercel.app` — a secp256k1 wallet (the same kind as Privy's, over the same relay) becomes a Hedera account, receives the settlement, and sends US$1.00 on.
-- Privy loads only when the payer opens the card, so it can never stall the rest of the app.
-
-### World — Selfie Check
-- **Fairness:** "Verified people only" — one live human per seat, one seat per human per bill (nullifier scoped to the bill).
-- **Eligibility:** confirmations cannot start until every seat is verified.
-- **Continuity:** lost your phone? Pass Selfie Check again → same nullifier → your seat back, no admin needed.
-- Code: `src/lib/world.ts`, `src/components/WorldButton.tsx`, `src/app/api/world/context/route.ts`. Feedback: [docs/WORLD_FEEDBACK.md](docs/WORLD_FEEDBACK.md).
-- **Live demo note:** Selfie Check access was not granted in time, so the deployed app runs a clearly-labelled **simulation of the World App step** (`WORLD_DEMO=1`, "DEMO · SIMULATED"); the seat rules around it are real and tested (`scripts/test-world-demo.mjs`). With demo mode off, the same flow uses the real IDKit widget (`NEXT_PUBLIC_WORLD_APP_ID`, `WORLD_RP_ID`, `WORLD_RP_SIGNING_KEY`).
-
----
-
-## Proof
-
-Not a claim — go and look. One netting run, paid for and published:
-
-**The payment** — [`0.0.7162784@1789008230.889484170`](https://hashscan.io/testnet/transaction/0.0.7162784-1789008230-889484170)
-
-```
-result  SUCCESS   CRYPTOTRANSFER
-  0.0.10452163   -525,000 tinybars   the agent, paying for the work
-  0.0.10450391   +525,000 tinybars   the engine, getting paid
-  0.0.7162784    -261,818 tinybars   the facilitator, paying the network fee
+```mermaid
+flowchart LR
+    T["Bill or trip: expenses"] --> E["Expand to obligations, integer cents"]
+    E --> N["Net per pair, then globally"]
+    N --> S["Exact solver: bitmask DP"]
+    S --> P["Minimum transfer plan"]
+    A["App or agent"] -->|402 then PAYMENT-SIGNATURE| X["x402 gate: POST /api/v1/net"]
+    X --> F["Blocky402 facilitator"]
+    X --> S
+    P --> H["HCS: proof of run"]
+    P --> SC["Hedera Scheduled Transaction"]
+    SC -->|last signature| U["tUSD settled"]
 ```
 
-That last line is the point. The agent spent **0.00525 ℏ** on the work and
-**nothing** on gas — the facilitator sponsored the fee. A caller can pay for a
-service without holding the network's token.
-
-**The proof of the run** — topic [`0.0.10452145`](https://hashscan.io/testnet/topic/0.0.10452145), message 1:
-
-```json
-{"v":1,"inputHash":"49eba72dc6cbd954d59d92b4d8da17d7c6b9f4d2f5d5d4a7cd56a1d13527c114",
- "obligations":15,"transfers":3,"compression":0.8,"optimal":true,
- "plan":["tu>rosa:204000","diego>mariana:111000","luis>ana:57000"]}
-```
-
-Hash the same obligations yourself, find the message, and check that the plan
-we published is the plan we ran. The compression is auditable, not asserted.
-
-## The engine
-
-`src/lib/netting.ts`. Everything is integer cents; no floats touch money.
-
-1. **Expand** — each shared expense becomes obligations. Cents that do not
-   divide evenly are handed out one at a time, so shares always sum back to the
-   exact total.
-2. **Net per pair** — two people who owe each other only really owe the
-   difference. What remains is the honest "before" count.
-3. **Net globally** — each party's single net position. Sums to zero, always.
-4. **Solve** — the settlement plan.
-
-### Why the plan is minimal, not just small
-
-Every settlement plan decomposes into groups that each sum to zero, and a group
-of size *k* costs *k−1* transfers. So minimising transfers means **maximising
-the number of disjoint zero-sum groups**:
+**Why the plan is minimal, not just small:** every settlement plan splits into groups that sum to zero, and a group of size *k* costs *k − 1* transfers. So
 
 ```
 minimum transfers = n − max(disjoint zero-sum subsets)
 ```
 
-We find that maximum exactly with a bitmask DP over subsets (each candidate
-group is forced to contain the lowest remaining party, so no partition is
-counted twice). Above 15 non-zero balances the exact search is too slow and the
-engine falls back to greedy — the response says which, in `optimal`.
+The engine finds that maximum exactly with a bitmask DP over subsets; above 15 non-zero balances it falls back to greedy and says so in `optimal`. Greedy alone isn't enough: on `{a:−100, b:+100, c:−250, d:+250}` it chains three transfers where two suffice — there's a test for exactly that. Everything is integer cents; no floats touch money.
 
-Greedy alone would settle the sample trip in 3 transfers too, but it is not
-guaranteed to: on `{a:−100, b:+100, c:−250, d:+250}` greedy chains three
-transfers where two suffice. There is a test for exactly that.
-
----
-
-## The API
+<details>
+<summary><b>The API and its pricing</b></summary>
 
 ```
 POST /api/v1/net
@@ -141,11 +127,7 @@ POST /api/v1/net
 { "obligations": [{ "from", "to", "cents" }] }
 ```
 
-Returns the balances, the pairwise edges, the transfer plan, whether the plan
-is proven optimal, the compression ratio, and the price.
-
-**Pricing is per obligation, not per request** (`src/lib/pricing.ts`) — a caller
-who brings a bigger graph pays for the bigger graph:
+Returns balances, pairwise edges, the transfer plan, whether it's proven optimal, the compression ratio and the price. With `X402_ENABLED=true` an unpaid call gets `402` with the requirements in the `PAYMENT-REQUIRED` header; the caller retries with `PAYMENT-SIGNATURE`, verified and settled through Blocky402 before any work is done. Build the payment with the official `@x402/hedera` client.
 
 | Obligations | Price each |
 |---|---|
@@ -154,19 +136,29 @@ who brings a bigger graph pays for the bigger graph:
 | 51–200 | 0.00028 ℏ |
 | 201+ | 0.00021 ℏ |
 
-With `X402_ENABLED=true` an unpaid call is answered with `402` and the payment
-requirements — carried in the `PAYMENT-REQUIRED` header, which is where the v2
-protocol puts them; only v1 clients read the body. The caller retries with
-`PAYMENT-SIGNATURE`, which is verified and settled through the Blocky402
-facilitator before any work is done.
+</details>
 
-Build the payment with the official `@x402/hedera` client, not by hand. The
-facilitator validates the serialized transaction strictly and rejects a
-hand-rolled one with a bare 500 and no diagnostic.
+## 🔎 Proof
 
----
+Not a claim — go and look. One netting run, paid for and published on Hedera testnet:
 
-## Running it
+- **The payment** — [`0.0.7162784@1789008230.889484170`](https://hashscan.io/testnet/transaction/0.0.7162784-1789008230-889484170): the agent paid **0.00525 ℏ** for the work and nothing for gas — the facilitator sponsored the fee.
+- **The proof of the run** — HCS topic [`0.0.10452145`](https://hashscan.io/testnet/topic/0.0.10452145), message 1: input hash, 15 obligations → 3 transfers, `optimal: true`, and the plan. Hash the same obligations yourself and check it matches.
+- **A real split** — [a $1,500 MXN bill, US$88.40 moved](https://hashscan.io/testnet/transaction/0.0.10450391-1789253509-329841529) as tUSD.
+
+## 🛠️ Stack
+
+| Layer | Technology |
+|:--|:--|
+| Web | Next.js 16 · React 19 · TypeScript · Motion · CSS 3D background · QR codes |
+| Ledger | Hedera testnet via `@hashgraph/sdk`: HTS (tUSD), HCS (audit), Scheduled Transactions |
+| Payments | x402 (`@x402/core`, `@x402/fetch`, `@x402/hedera`) via the Blocky402 facilitator |
+| Identity & wallets | Privy embedded wallets (Hedera EVM relay, viem) · World ID IDKit (Selfie Check) |
+| Data | Supabase (shared state for live bills) |
+| Tests | Vitest — 47 tests: solver, split rules, currency conversion, input validation |
+| Deploy | Vercel |
+
+## 🚀 Run it locally
 
 ```bash
 npm install
@@ -174,69 +166,49 @@ npm test        # 47 tests, no network, no credentials
 npm run dev
 ```
 
-The sample trip needs no configuration — with no `.env.local` the engine
-answers for free and those screens work. **Splitting a bill at a table needs
-Supabase** (shared state across phones) and a pool of testnet accounts; without
-them `/nuevo` says so rather than failing silently. Credentials are for that and
-for the paid path, and
-[CONTRIBUTING.md](CONTRIBUTING.md) walks through getting your own in about five
-minutes. Everything runs on Hedera **testnet**, which is what the prize rules
-allow and what keeps the build cost at zero.
+The sample trip needs no configuration: with no `.env.local` the engine answers for free. Live bills need Supabase and a pool of testnet accounts; the paid path needs Hedera credentials (see `.env.local.example`). **[CONTRIBUTING.md](CONTRIBUTING.md)** walks through getting your own in about five minutes.
+
+<details>
+<summary><b>Scripts</b></summary>
+
+| Script | What it does |
+|---|---|
+| `node scripts/test-dinner.mjs <url>` | A whole dinner plus five attacks against any server |
+| `node scripts/test-payout.mjs <url>` | A secp256k1 wallet becomes a Hedera account, receives the settlement and sends it on |
+| `node scripts/test-world-demo.mjs` | The seat rules around the simulated World step |
+| `node scripts/agent.mjs` | The paying agent |
+| `scripts/create-*.mjs` | One-time setup: HCS topic, agent account, demo accounts, account pool, dollar token |
+
+</details>
+
+## 📂 Docs
+
+| Document | What's in it |
+|:--|:--|
+| [STATUS.md](STATUS.md) | The honest ledger: what runs, what is demo-shaped, what hasn't started |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How the pieces fit |
+| [SUBMISSION.md](SUBMISSION.md) | Hackathon submission and proof links |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Get running in a minute, no credentials |
+| [docs/OVERVIEW.md](docs/OVERVIEW.md) | The previous long-form README: sponsor tracks, engine, API, layout, design notes |
+| [docs/WORLD_FEEDBACK.md](docs/WORLD_FEEDBACK.md) | Feedback for the World team |
+
+## 🏆 Hackathon
+
+Built for **ETHOnline 2026**, for the **Hedera** (AI & Agentic Payments, x402), **Privy** (best financial flow) and **World** (Selfie Check) tracks. Track-by-track details in [docs/OVERVIEW.md](docs/OVERVIEW.md#sponsor-tracks).
+
+## 📄 License
+
+MIT.
 
 ---
 
-## Layout
+<div align="center">
 
-```
-src/lib/netting.ts        the solver — the whole product is in here
-src/lib/netting.test.ts   15 tests, including the minimality proof cases
-src/lib/split.ts          the money rules for one bill — 15 tests
-src/lib/groups.ts         the rules of a table, enforced server-side
-src/app/nuevo/            start a bill
-src/app/g/[id]/           the table: join, split, confirm — what the QR opens
-src/lib/pricing.ts        metered per-obligation quote
-src/lib/sample.ts         the demo group
-src/app/api/v1/net/       the metered endpoint
-src/app/page.tsx          the landing
-src/lib/x402.ts           the 402 challenge and the facilitator calls
-src/lib/hcs.ts            proof-of-run published to the consensus service
-src/lib/scheduled.ts      the plan as one all-or-nothing scheduled transfer
-src/app/plan/page.tsx     the settlement plan — calls the engine over HTTP
-src/components/DebtGraph  the before/after picture, laid out from the data
-scripts/agent.mjs         the paying agent
-scripts/create-topic.mjs  one-time HCS topic setup
-scripts/create-agent.mjs  funds a second account so the agent is not the payee
-scripts/create-pool.mjs   funds the accounts a table's members settle through
-scripts/test-dinner.mjs   a whole dinner plus five attacks, against any server
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="public/brand/mark-light.png" />
+  <img src="public/brand/mark.png" alt="" width="56" />
+</picture>
 
-The plan screen calls the API over HTTP rather than importing the engine, so the
-paid path gets exercised end to end the moment the 402 challenge is switched on.
+**Fifteen debts, three transfers, one yes from everyone.**
 
-Built for ETHOnline 2026.
-
-## License
-
-MIT
-
-## FIX_NOTES (rediseño /diseno, 2026-10-11)
-
-- **Texto por debajo de 12 px**: 27 reglas de `globals.css` (eyebrows en mono, notas, chips) y 6 `fontSize` en línea (`done`, `expense`, `grupo`, `sign`) usaban 10–11.5 px; ahora el mínimo es 12 px.
-- **Áreas táctiles**: el botón de tema pasó de 40 a 44 px y el selector de idioma de 36 a 44 px de alto (cada opción, 40×36 dentro de la pastilla).
-- **SEO incompleto**: faltaban `metadataBase`, canonical, Open Graph completo (url, título, descripción), tarjeta de X, `robots.ts` (con las pantallas de un grupo concreto fuera del índice: `/g/`, `/sign`, `/done`, `/join`, `/login`, `/plan`), `sitemap.ts` y `manifest.ts`.
-- **Red sin etiquetar en el hero**: el eyebrow decía "Hedera" y ahora dice "Hedera testnet", igual que los enlaces a HashScan de la página.
-
-## DESIGN_NOTES
-
-- **Fondo 3D: el dado sacó la receta 1 (galería de figuras CSS 3D + constelación).** Se adaptó al tema: las figuras son **monedas con canto real** (dos caras con `$` y `US$` y 16 segmentos alrededor) que giran sobre su eje, **bloques de libro mayor** (cubos) y un **giroscopio de anillos** (el motor que compensa todas las deudas). Las estrellas de la constelación usan el verde "settled" y el ámbar del riel. Colores tomados de los tokens (`--settled`, `--rail`, `--owed`), así que el modo claro y el oscuro cambian solos, sin recargar (un `MutationObserver` sobre `data-theme`). `src/components/AmbientBackground.tsx`, montado una vez en `layout.tsx`.
-- **Completa en la landing, tranquila en la app**: en `/` la landing es transparente y se ven 8 figuras (4 en celular); en las pantallas de la app (`.phone`) quedan 4 figuras a media opacidad, y la tarjeta del teléfono es 90 % opaca para que montos y listas no compitan con el fondo. En celular no hay haces de luz y las figuras se reducen a la mitad. `prefers-reduced-motion` deja una escena quieta; la pestaña oculta pausa el canvas.
-- El logo 3D del hero se queda como el elemento protagonista; las figuras se movieron a los bordes para no encimarse con él.
-
-### Checklist de 2 minutos en el celular
-
-1. Abre `/`: detrás del hero flotan monedas y anillos, y no hay scroll horizontal.
-2. Mira el eyebrow: dice "Hedera testnet".
-3. Toca el sol o la luna: el fondo cambia de color al momento.
-4. Entra a "See the sample trip": el fondo se calma y los montos se leen sin esfuerzo.
-5. Toca EN/ES: los botones se pueden tocar sin fallar.
-6. Activa "Reducir movimiento" y recarga: nada se mueve.
+</div>
