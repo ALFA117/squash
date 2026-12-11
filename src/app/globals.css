@@ -45,6 +45,18 @@ html {
   padding: 2px 2px 18px;
 }
 
+/* Under 360px the fixed theme and language toggles reach this row: keep the
+   wordmark clear of them, as the landing header does. */
+@media (max-width: 359px) {
+  .brand-row {
+    padding-right: 144px;
+  }
+  .brand-row .logo-word {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}
+
 .brand-mark {
   width: 32px;
   height: 32px;
@@ -929,6 +941,19 @@ input:focus-visible {
 .lp-top-word {
   width: 112px;
   height: auto;
+}
+
+/* On narrow phones the fixed theme and language toggles (.top-controls,
+   about 142px plus its 12px inset) share this line: keep the wordmark clear
+   of them, letting it shrink a little on the smallest screens. */
+@media (max-width: 420px) {
+  .lp-top {
+    padding-right: 150px;
+  }
+  .lp-top .logo-word {
+    flex-shrink: 1;
+    min-width: 0;
+  }
 }
 
 .lp-hero {
