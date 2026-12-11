@@ -3606,6 +3606,10 @@ a[class*="avatar"] {
 /* En claro las líneas doradas contrastan más con el fondo crema: se atenúan para no competir con el texto */
 [data-theme="light"] .amb-stage { opacity: 0.6; }
 [data-theme="light"] .amb-calm .amb-stage { opacity: 0.35; }
+/* En claro, donde la aurora se junta (verde arriba, ámbar a la derecha) el texto
+   gris de la landing (etiquetas, entradillas) bajaba de 4.5:1. Un poco más tenue
+   sigue a la vista y deja el texto en AA. */
+[data-theme="light"] .amb-full .amb-aurora { opacity: 0.62; }
 
 /* Aurora: gradientes suaves (sin filter: blur, barato en móvil) */
 .amb-aurora { position: absolute; inset: -20%; }
