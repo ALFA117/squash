@@ -52,7 +52,6 @@ export function DebtGraph({ nodes, grossEdges, transfers }: Props) {
   const { t } = useLocale();
   const n = nodes.length;
   const at = new Map<string, { x: number; y: number }>();
-  const initialOf = new Map(nodes.map((node) => [node.id, node.initial]));
 
   nodes.forEach((node, i) => {
     const angle = (-90 + (360 / n) * i) * (Math.PI / 180);
@@ -161,7 +160,7 @@ export function DebtGraph({ nodes, grossEdges, transfers }: Props) {
                   } as React.CSSProperties
                 }
               >
-                {initialOf.get(t.from) ?? t.from[0].toUpperCase()}→{initialOf.get(t.to) ?? t.to[0].toUpperCase()}
+                {t.from[0].toUpperCase()}→{t.to[0].toUpperCase()}
               </text>
             </g>
           );
@@ -216,12 +215,12 @@ export function DebtGraph({ nodes, grossEdges, transfers }: Props) {
         x={CX}
         y={H - 6}
         textAnchor="middle"
-        fontFamily="var(--f-body)"
-        fontSize="11"
-        letterSpacing="0"
+        fontFamily="var(--f-mono)"
+        fontSize="12.5"
+        letterSpacing="0.3"
         fill="var(--muted)"
       >
-        {t("Faint lines: what they owed before", "Líneas tenues: lo que se debían antes")}
+        {t("FAINT LINES ARE WHAT THEY OWED BEFORE", "LO TENUE ES LO QUE SE DEBÍAN ANTES")}
       </text>
     </svg>
   );
