@@ -3610,6 +3610,9 @@ a[class*="avatar"] {
    gris de la landing (etiquetas, entradillas) bajaba de 4.5:1. Un poco más tenue
    sigue a la vista y deja el texto en AA. */
 [data-theme="light"] .amb-full .amb-aurora { opacity: 0.62; }
+/* La mancha verde (blob-1) termina su deriva justo detrás de la etiqueta del
+   hero en escritorio y la dejaba en 4.4:1 por momentos; solo ella baja un poco. */
+[data-theme="light"] .amb-full .amb-blob-1 { opacity: 0.7; }
 
 /* Aurora: gradientes suaves (sin filter: blur, barato en móvil) */
 .amb-aurora { position: absolute; inset: -20%; }
@@ -3654,7 +3657,10 @@ a[class*="avatar"] {
 
 /* Objetos 3D */
 .amb-stage { position: absolute; inset: 0; perspective: 900px; perspective-origin: 50% 40%; }
-.amb-float { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.amb-float { position: absolute; left: var(--x); top: var(--y); transform-style: preserve-3d; will-change: transform; }
+@media (max-width: 767px) {
+  .amb-float { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
+}
 .amb-spin {
   position: relative;
   transform-style: preserve-3d;

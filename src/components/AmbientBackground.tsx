@@ -16,8 +16,10 @@ import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 type Shape = {
   kind: "cube" | "gyro" | "prism" | "coin";
-  x: string;      // left, % of viewport
-  y: string;      // top, % of viewport
+  x: string;      // left (CSS length: % of viewport or calc)
+  y: string;      // top (CSS length)
+  mx?: string;    // left on phones (< 768px), if it differs
+  my?: string;    // top on phones (< 768px), if it differs
   size: number;   // px
   depth: number;  // 0 (far) … 1 (near): parallax strength and scale
   spin: number;   // seconds per revolution
@@ -29,9 +31,13 @@ type Shape = {
 
 const FULL: Shape[] = [
   { kind: "gyro",  x: "88%", y: "30%", size: 220, depth: 0.9, spin: 40, tone: "gold", mobile: true },
-  { kind: "coin",  x: "6%",  y: "16%", size: 96,  depth: 0.8, spin: 12, tone: "info", label: "$", mobile: true },
+  // Monedas de la izquierda: centradas en el margen libre a la izquierda del
+  // texto (contenido de 960px centrado → el margen mide 50% - 480px). En
+  // pantallas sin margen se asoman desde el borde en vez de tapar el texto.
+  // En teléfono la de "$" queda junto al logo y la de "US$" arriba a la derecha.
+  { kind: "coin",  x: "max(-56px, calc(25% - 288px))", y: "16%", mx: "6%", size: 96, depth: 0.8, spin: 12, tone: "info", label: "$", mobile: true },
   { kind: "cube",  x: "62%", y: "74%", size: 80,  depth: 0.6, spin: 30, tone: "gold", mobile: true },
-  { kind: "coin",  x: "10%", y: "60%", size: 70,  depth: 0.5, spin: 10, delay: -4, tone: "gold", label: "US$", mobile: true }, // in the gutter, clear of the hero copy
+  { kind: "coin",  x: "max(-40px, calc(25% - 275px))", y: "60%", mx: "calc(100% - 78px)", my: "118px", size: 70, depth: 0.5, spin: 10, delay: -4, tone: "gold", label: "US$", mobile: true },
   { kind: "cube",  x: "54%", y: "84%", size: 50,  depth: 0.3, spin: 18, delay: -4, tone: "violet" },
   { kind: "gyro",  x: "2%",  y: "78%", size: 140, depth: 0.35, spin: 28, delay: -12, tone: "info" },
   { kind: "coin",  x: "42%", y: "30%", size: 46,  depth: 0.22, spin: 9, delay: -6, tone: "info", label: "$" },
@@ -268,7 +274,12 @@ function Float({ s, index, px, py, scroll, reduce }: {
     <motion.div
       className="amb-float"
       style={{
-        left: s.x, top: s.y, width: s.size, height: s.size,
+        // La posición va en variables CSS: globals.css elige la de teléfono
+        // con una media query, sin esperar a JS (no salta al hidratar).
+        ["--x" as string]: s.x, ["--y" as string]: s.y,
+        ...(s.mx ? { ["--mx" as string]: s.mx } : {}),
+        ...(s.my ? { ["--my" as string]: s.my } : {}),
+        width: s.size, height: s.size,
         x: reduce ? 0 : x, y: reduce ? 0 : y, scale,
         opacity: 0.35 + s.depth * 0.45,
       }}
