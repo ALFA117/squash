@@ -6,12 +6,12 @@ import {
   useInView,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 /**
  * Motion for the landing page — every piece answers to something the reader
@@ -24,14 +24,14 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 });
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   if (reduce) return null;
   return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
 /** A button that leans a few pixels toward the pointer — and springs back. */
 export function Magnetic({ children, strength = 0.22 }: { children: ReactNode; strength?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const x = useSpring(0, { stiffness: 300, damping: 20 });
   const y = useSpring(0, { stiffness: 300, damping: 20 });
   if (reduce) return <>{children}</>;
@@ -59,7 +59,7 @@ export function Magnetic({ children, strength = 0.22 }: { children: ReactNode; s
  * On touch there is no hover, so nothing moves — the card is simply there.
  */
 export function TiltCard({ children, className = "", max = 7 }: { children: ReactNode; className?: string; max?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), { stiffness: 220, damping: 22 });
@@ -112,7 +112,7 @@ export function CountUp({
   style?: React.CSSProperties;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const [text, setText] = useState(format(to));
   const armed = useRef(false);

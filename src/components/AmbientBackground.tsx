@@ -2,8 +2,9 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue,
+  motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue,
 } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 /* Fondo ambiental (receta 1 de /diseno, adaptada a Squash).
    Aurora suave, una constelación en canvas cuyas líneas son deudas (rojo
@@ -189,7 +190,6 @@ function StarField({ dense, reduce, px, py }: { dense: boolean; reduce: boolean;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
-    window.addEventListener("resize", resize);
 
     // Se leen en cada cuadro para que el cambio de tema se note sin recargar.
     let gold = "", info = "";
@@ -199,7 +199,11 @@ function StarField({ dense, reduce, px, py }: { dense: boolean; reduce: boolean;
       info = css.getPropertyValue("--rail").trim() || "#8a6d1d";
     };
     readColors();
-    const themeObs = new MutationObserver(readColors);
+    // Con movimiento reducido no hay bucle que repinte: redimensionar borra el
+    // canvas y el cambio de tema no se vería, así que se dibuja el cuadro fijo otra vez.
+    const onResize = () => { resize(); if (reduce) draw(false); };
+    window.addEventListener("resize", onResize);
+    const themeObs = new MutationObserver(() => { readColors(); if (reduce) draw(false); });
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
     const draw = (move: boolean) => {
@@ -233,7 +237,7 @@ function StarField({ dense, reduce, px, py }: { dense: boolean; reduce: boolean;
       ctx.globalAlpha = 1;
     };
 
-    if (reduce) { draw(false); return () => { window.removeEventListener("resize", resize); themeObs.disconnect(); }; }
+    if (reduce) { draw(false); return () => { window.removeEventListener("resize", onResize); themeObs.disconnect(); }; }
 
     const loop = () => { draw(true); raf = requestAnimationFrame(loop); };
     const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(loop); };
@@ -241,7 +245,7 @@ function StarField({ dense, reduce, px, py }: { dense: boolean; reduce: boolean;
     document.addEventListener("visibilitychange", onVis);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVis);
       themeObs.disconnect();
     };
@@ -289,7 +293,7 @@ function Float({ s, index, px, py, scroll, reduce }: {
 
 export function AmbientBackground() {
   const pathname = usePathname();
-  const reduce = useReducedMotion() ?? false;
+  const reduce = usePrefersReducedMotion();
   const full = pathname === "/";
   const [isMobile, setIsMobile] = useState(true);
 
