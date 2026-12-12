@@ -52,6 +52,8 @@ export function DebtGraph({ nodes, grossEdges, transfers }: Props) {
   const { t } = useLocale();
   const n = nodes.length;
   const at = new Map<string, { x: number; y: number }>();
+  // Labels use the displayed initial ("Y" for You, "T" for Tú), never the id.
+  const initialOf = new Map(nodes.map((node) => [node.id, node.initial]));
 
   nodes.forEach((node, i) => {
     const angle = (-90 + (360 / n) * i) * (Math.PI / 180);
@@ -160,7 +162,7 @@ export function DebtGraph({ nodes, grossEdges, transfers }: Props) {
                   } as React.CSSProperties
                 }
               >
-                {t.from[0].toUpperCase()}→{t.to[0].toUpperCase()}
+                {initialOf.get(t.from)}→{initialOf.get(t.to)}
               </text>
             </g>
           );
