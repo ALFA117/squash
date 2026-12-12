@@ -27,7 +27,7 @@ A multilateral netting engine: give it N obligations between N parties and it re
 
 <br/>
 
-<img src="docs/img/hero.jpg" alt="Squash on a laptop (landing page with a 4-person dinner example) and on a phone (the settlement plan: 15 debts become 3 transfers)" width="100%" />
+<img src="docs/img/hero.jpg" alt="Squash on a laptop (landing page with the 3D logo) and on a phone (the settlement plan: 15 debts become 3 transfers)" width="100%" />
 
 **[▶ Open the app](https://squash-pay.vercel.app)** · **[Sample trip](https://squash-pay.vercel.app/join)** · **[How it works](#-how-it-works)** · **[Proof on HashScan](#-proof)** · **[Honest status](STATUS.md)**
 
